@@ -10,7 +10,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04: the 26.04 image dropped prebuilt 3.9, which this repo still
+    # supports (pyproject: python >=3.9,<3.13). setup-python v6 handles the
+    # newer runners' manifest format.
+    runs-on: ubuntu-24.04
 
     strategy:
       matrix:
@@ -21,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
 
