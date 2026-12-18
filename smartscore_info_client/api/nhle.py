@@ -8,13 +8,18 @@ SCHEDULE_URL = "https://api-web.nhle.com/v1/schedule/{date}"
 SCORE_URL = "https://api-web.nhle.com/v1/score/{date}"
 ROSTER_URL = "https://api-web.nhle.com/v1/roster/{team_abbr}/current"
 PLAYER_LANDING_URL = "https://api-web.nhle.com/v1/player/{player_id}/landing"
-TEAM_SUMMARY_URL = (
-    "https://api.nhle.com/stats/rest/en/team/summary"
-    "?cayenneExp=seasonId={season}%20and%20gameTypeId=2"
+# Since 2026-12-17 the stats REST API rejects a bare ``seasonId=X`` filter
+# ("Unsupported request (SEASON)"). It now wants the season as a range in
+# cayenneExp plus explicit sort, isAggregate/isGame and pagination params;
+# leaving any of them out is a 400 ("PARAM"). limit=50 covers all 32 teams.
+TEAM_STATS_QUERY = (
+    "?isAggregate=false&isGame=false&start=0&limit=50"
+    "&sort=%5B%7B%22property%22:%22teamId%22,%22direction%22:%22ASC%22%7D%5D"
+    "&cayenneExp=gameTypeId=2%20and%20seasonId%3C%3D{season}%20and%20seasonId%3E%3D{season}"
 )
+TEAM_SUMMARY_URL = "https://api.nhle.com/stats/rest/en/team/summary" + TEAM_STATS_QUERY
 TEAM_PENALTY_KILL_URL = (
-    "https://api.nhle.com/stats/rest/en/team/penaltykilltime"
-    "?cayenneExp=seasonId={season}%20and%20gameTypeId=2"
+    "https://api.nhle.com/stats/rest/en/team/penaltykilltime" + TEAM_STATS_QUERY
 )
 
 
